@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta de Amor</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Open+Sans:wght@300;400&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #ffe4e1, #ffccff);
+            font-family: 'Open Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .letter {
+            max-width: 700px;
+            margin: 50px auto;
+            background-color: #fff0f5;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255, 192, 203, 0.5);
+            position: relative;
+        }
+
+        .stamp {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            background-color: #f48fb1;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 18px;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .letter-header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 36px;
+            color: #d81b60;
+            margin-bottom: 5px;
+        }
+
+        .letter-header .date {
+            font-style: italic;
+            color: #8e24aa;
+            font-size: 16px;
+        }
+
+        .letter-content p {
+            font-size: 18px;
+            color: #4a148c;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .signature {
+            text-align: right;
+            font-family: 'Dancing Script', cursive;
+            font-size: 24px;
+            color: #d81b60;
+            margin-top: 30px;
+        }
+
+        .heart {
+            position: fixed;
+            font-size: 24px;
+            animation: floatUp 10s linear infinite;
+            top: 100vh;
+            z-index: 0;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-110vh); opacity: 0; }
+        }
+
+        .cat, .cat-paw, .flower {
+            position: absolute;
+            z-index: 1;
+        }
+
+        .cat { bottom: 10px; left: 10px; }
+        .cat:nth-of-type(2) { bottom: 10px; right: 10px; }
+        .cat:nth-of-type(3) { top: 10px; left: 10px; }
+
+        .cat-paw { top: 20px; right: 20px; }
+        .cat-paw:nth-of-type(2) { top: 60px; right: 60px; }
+
+        .flower { bottom: 10px; left: 50%; transform: translateX(-50%); }
+        .flower:nth-of-type(2) { top: 10px; left: 50%; transform: translateX(-50%); }
+
+        /* Estilo para los botones */
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            margin: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        #yesBtn {
+            background-color: #f48fb1;
+            color: white;
+        }
+
+        #yesBtn:hover {
+            background-color: #d81b60;
+            transform: scale(1.05);
+        }
+
+        #noBtn {
+            background-color: #e57373;
+            color: white;
+        }
+
+        #noBtn:hover {
+            background-color: #c62828;
+            transform: scale(1.05);
+        }
+
+    </style>
+</head>
+<body>
+    <audio autoplay loop>
+        <source src="aiunii.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="hearts-container" id="hearts"></div>
+
+    <div class="letter">
+        <div class="stamp">Amor</div>
+
+        <div class="letter-header">
+            <h1>Para la persona más especial</h1>
+            <div class="date">Hoy y siempre Astrid</div>
+        </div>
+
+        <div class="letter-content">
+            <p>Querida Astrid,</p>
+            <p>Desde que apareciste en mi vida, todo ha sido diferente. Aunque aún no somos pareja oficial, lo que estamos construyendo ya significa mucho para mí.</p>
+            <p>Me gusta cómo eres, cómo me entiendes, cómo me haces sentir. Admiro tu paciencia, tu forma de crecer cada día, y el cariño que me das sin pedir nada a cambio.</p>
+            <p>Es increíble cómo los pequeños detalles, esos gestos que quizás piensas que pasan desapercibidos, son los que llenan mi vida de alegría. El modo en que me miras, cómo te preocupas por mí, la forma en que entiendes mis silencios... todo eso hace que cada día junto a ti sea especial.</p>
+            <p>Gracias por estar aquí, por seguir a mi lado, incluso cuando no es fácil. Sé que esto recién comienza, pero quiero seguir conociéndote, seguir creciendo contigo… y ojalá muy pronto, caminar juntos ya como algo más.</p>
+            <p>Con todo mi corazón,</p>
+        </div>
+
+        <div class="signature">Para Mi princesa de Erick</div>
+
+        <div class="letter-content" style="text-align:center; margin-top: 20px;">
+            <p><strong>¿Te gustó el regalito?</strong></p>
+            <button id="yesBtn">Sí 🥰</button>
+            <button id="noBtn">No 😢</button>
+        </div>
+
+        <div id="fireworks" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(255, 228, 225, 0.8); display:none; flex-direction:column; justify-content:center; align-items:center; z-index:1000;">
+            <div style="font-family:'Dancing Script', cursive; font-size:3rem; color:#d81b60; text-align:center;">
+                ¡Me alegra mucho que te haya gustado, ME ENCANTAS!
+            </div>
+            <div id="celebration-items" style="display:flex; flex-wrap:wrap; justify-content:center; margin-top:20px;"></div>
+        </div>
+
+        <img class="cat" src="https://placehold.co/60x60/pink/white?text=🐱" alt="Gatito amoroso mirando con cariño">
+        <img class="cat" src="https://placehold.co/60x60/white/pink?text=🐱" alt="Gatito juguetón persiguiendo un corazón">
+        <img class="cat" src="https://placehold.co/60x60/pink/white?text=🐱" alt="Gatito durmiendo plácidamente">
+        <img class="cat-paw" src="https://placehold.co/40x40/white/pink?text=🐾" alt="Huella de gatito rosada">
+        <img class="cat-paw" src="https://placehold.co/40x40/pink/white?text=🐾" alt="Huella de gatito blanca">
+        <img class="flower" src="https://placehold.co/30x30/pink/white?text=🌷" alt="Florecita rosada decorativa">
+        <img class="flower" src="https://placehold.co/30x30/white/pink?text=🌸" alt="Florecita blanca decorativa">
+    </div>
+
+    <script>
+        // Generar corazones animados
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.textContent = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            return heart;
+        }
+
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            const heartCount = 15;
+            for (let i = 0; i < heartCount; i++) {
+                heartsContainer.appendChild(createHeart());
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            createHearts();
+
+            setInterval(() => {
+                const heartsContainer = document.getElementById('hearts');
+                heartsContainer.appendChild(createHeart());
+
+                if (heartsContainer.children.length > 30) {
+                    heartsContainer.removeChild(heartsContainer.children[0]);
+                }
+            }, 3000);
+
+            const paragraphs = document.querySelectorAll('.letter-content p');
+            let delay = 500;
+            paragraphs.forEach(p => {
+                const originalText = p.textContent;
+                p.textContent = '';
+                let i = 0;
+                setTimeout(() => {
+                    const typing = setInterval(() => {
+                        if (i < originalText.length) {
+                            p.textContent += originalText.charAt(i);
+                            i++;
+                        } else {
+                            clearInterval(typing);
+                        }
+                    }, 20);
+                }, delay);
+                delay += originalText.length * 20 + 500;
+            });
+
+            document.getElementById('yesBtn').addEventListener('click', function() {
+                const fireworks = document.getElementById('fireworks');
+                fireworks.style.display = 'flex';
+                
+                const items = ['❤️', '🐱', '🌹', '🌸', '💕'];
+                const container = document.getElementById('celebration-items');
+                
+                // Create 30 celebration items (hearts, cats, flowers)
+                for (let i = 0; i < 30; i++) {
+                    const item = document.createElement('div');
+                    item.style.fontSize = `${Math.random() * 30 + 20}px`;
+                    item.textContent = items[Math.floor(Math.random() * items.length)];
+                    item.style.position = 'absolute';
+                    item.style.left = `${Math.random() * 100}vw`;
+                    item.style.top = `${Math.random() * 100}vh`;
+                    item.style.animation = `floatUp ${Math.random() * 5 + 5}s linear ${Math.random() * 3}s infinite`;
+                    container.appendChild(item);
+                }
+            });
+
+            const noBtn = document.getElementById('noBtn');
+            noBtn.addEventListener('mouseover', function() {
+                const x = Math.floor(Math.random() * 200) - 100;
+                const y = Math.floor(Math.random() * 200) - 100;
+                noBtn.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
